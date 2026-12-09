@@ -1,16 +1,44 @@
-# React + Vite
+# 🎮 GamEZ - Colección de videojuegos (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web hecha con **React + Vite** para el trabajo por parejas de Desarrollo Web en Entorno Cliente.
 
-Currently, two official plugins are available:
+## Pareja
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Raúl Canto Peño
+- _(nombre del compañero/a)_
 
-## React Compiler
+## Tema
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Una colección de videojuegos de todas las plataformas (PC, PlayStation, Xbox, Nintendo y móvil).
 
-## Expanding the Oxlint configuration
+## Qué hace
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Añadir videojuegos indicando nombre, plataforma y género (el nombre es obligatorio).
+- Buscar videojuegos por nombre.
+- Filtrar por plataforma.
+- Marcar y desmarcar juegos como favoritos.
+- Mostrar el número total de favoritos en la cabecera.
+- Guardar la colección en `localStorage` para que no se pierda al recargar.
+
+## Componentes
+
+| Componente | Qué hace |
+| --- | --- |
+| `Header.jsx` | Cabecera con el título y el contador de favoritos |
+| `GameForm.jsx` | Formulario para añadir videojuegos |
+| `SearchBar.jsx` | Buscador por nombre y filtro por plataforma |
+| `GameList.jsx` | Recorre el array de juegos y pinta las tarjetas |
+| `GameCard.jsx` | Tarjeta de cada juego con el botón de favorito |
+
+## Cómo arrancarla
+
+```bash
+npm install
+npm run dev
+```
+
+Y abrir la dirección que sale en la terminal (normalmente http://localhost:5173).
+
+## Captura de pantalla
+
+_(Añadir aquí la captura: guardarla como `captura.png` en la raíz y poner `![Captura](captura.png)`)_

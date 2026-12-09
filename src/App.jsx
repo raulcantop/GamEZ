@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import GameForm from './components/GameForm'
@@ -32,29 +32,31 @@ function App() {
   // Mensaje por si falla el guardado
   const [errorGuardar, setErrorGuardar] = useState('')
 
-  // Cada vez que cambian los juegos los guardamos en localStorage
-  useEffect(() => {
+  // Cambia la lista de juegos y la guarda en localStorage
+  function guardarJuegos(nuevaLista) {
+    setJuegos(nuevaLista)
     try {
-      localStorage.setItem('juegos', JSON.stringify(juegos))
+      localStorage.setItem('juegos', JSON.stringify(nuevaLista))
       setErrorGuardar('')
     } catch {
+      // Si el navegador no deja guardar, avisamos al usuario
       setErrorGuardar('No se ha podido guardar la colección en el navegador')
     }
-  }, [juegos])
+  }
 
   // Cambia el favorito de un juego (la llama GameCard a través de GameList)
   function cambiarFavorito(id) {
     const nuevaLista = juegos.map((juego) =>
       juego.id === id ? { ...juego, favorito: !juego.favorito } : juego
     )
-    setJuegos(nuevaLista)
+    guardarJuegos(nuevaLista)
   }
 
   // Añade un juego nuevo que viene del formulario
   function agregarJuego(nuevoJuego) {
     // Usamos Date.now() como id para que sea único
     const juego = { ...nuevoJuego, id: Date.now(), favorito: false }
-    setJuegos([...juegos, juego])
+    guardarJuegos([...juegos, juego])
   }
 
   // Filtramos los juegos según el buscador y la plataforma elegida

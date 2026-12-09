@@ -1,2 +1,163 @@
-/* Estilos de la web (se completan más adelante) */
-body { font-family: Arial, sans-serif; margin: 0; }
+/* ===== Estilos propios de la web de videojuegos ===== */
+
+/* Colores que usamos en toda la web */
+:root {
+  --fondo: #14121f;
+  --tarjeta: #221f33;
+  --morado: #8b5cf6;
+  --verde: #22d3a6;
+  --texto: #ece9f7;
+  --gris: #a09cb5;
+  --rojo: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+/* Cabecera */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+  background: linear-gradient(90deg, #4c1d95, var(--morado));
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.contador {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* Parte principal: formulario a la izquierda y lista a la derecha */
+main {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  padding: 30px 40px;
+}
+
+/* Formulario */
+.formulario {
+  background-color: var(--tarjeta);
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: fit-content;
+}
+
+.formulario h2 {
+  margin: 0 0 5px 0;
+  color: var(--verde);
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #3b3755;
+  border-radius: 8px;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--morado);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.error {
+  color: var(--rojo);
+  margin: 0;
+  text-align: center;
+}
+
+/* Buscador */
+.buscador {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.buscador input {
+  flex: 1;
+}
+
+/* Lista de tarjetas */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background-color: var(--tarjeta);
+  padding: 18px;
+  border-radius: 12px;
+  border-top: 4px solid var(--verde);
+}
+
+.tarjeta h3 {
+  margin-top: 0;
+}
+
+.tarjeta p {
+  color: var(--gris);
+  margin: 6px 0;
+}
+
+.btn-fav {
+  margin-top: 10px;
+  width: 100%;
+  background-color: transparent;
+  border: 2px solid #facc15;
+  color: #facc15;
+}
+
+.vacio {
+  text-align: center;
+  color: var(--gris);
+  font-size: 1.1rem;
+}
+
+/* Diseño para móvil: todo en una columna */
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .buscador {
+    flex-direction: column;
+  }
+}
