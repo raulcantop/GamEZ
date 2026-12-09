@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import GameList from './components/GameList'
+import GameForm from './components/GameForm'
 
 // Juegos de ejemplo para que la lista no salga vacía al principio
 const juegosIniciales = [
@@ -22,6 +23,13 @@ function App() {
     setJuegos(nuevaLista)
   }
 
+  // Añade un juego nuevo que viene del formulario
+  function añadirJuego(nuevoJuego) {
+    // Usamos Date.now() como id para que sea único
+    const juego = { ...nuevoJuego, id: Date.now(), favorito: false }
+    setJuegos([...juegos, juego])
+  }
+
   // Contamos cuántos juegos son favoritos
   const totalFavoritos = juegos.filter((juego) => juego.favorito).length
 
@@ -29,6 +37,7 @@ function App() {
     <div className="app">
       <Header totalFavoritos={totalFavoritos} />
       <main>
+        <GameForm onAñadir={añadirJuego} />
         <GameList juegos={juegos} onFavorito={cambiarFavorito} />
       </main>
     </div>
