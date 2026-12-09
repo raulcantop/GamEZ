@@ -30,6 +30,10 @@ Una colección de videojuegos de todas las plataformas (PC, PlayStation, Xbox, N
 | `GameList.jsx` | Recorre el array de juegos y pinta las tarjetas |
 | `GameCard.jsx` | Tarjeta de cada juego con el botón de favorito |
 
+## Web publicada
+
+🌐 **https://gam-ez.vercel.app**
+
 ## Cómo arrancarla
 
 ```bash
@@ -41,4 +45,4 @@ Y abrir la dirección que sale en la terminal (normalmente http://localhost:5173
 
 ## Captura de pantalla
 
-_(Añadir aquí la captura: guardarla como `captura.png` en la raíz y poner `![Captura](captura.png)`)_
+![Captura de la web](captura.webp)
