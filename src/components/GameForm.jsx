@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 // Componente GameForm: formulario para añadir un juego nuevo
-// Cuando el formulario es correcto avisa al padre con onAñadir (hijo -> padre)
-function GameForm({ onAñadir }) {
+// Cuando el formulario es correcto avisa al padre con onAgregar (hijo -> padre)
+function GameForm({ onAgregar }) {
   // Cada campo del formulario tiene su propio estado (campos controlados)
   const [nombre, setNombre] = useState('')
   const [plataforma, setPlataforma] = useState('PC')
@@ -20,7 +20,7 @@ function GameForm({ onAñadir }) {
     }
 
     // Si todo está bien se lo mandamos al padre
-    onAñadir({ nombre: nombre.trim(), plataforma, genero: genero.trim() || 'Sin género' })
+    onAgregar({ nombre: nombre.trim(), plataforma, genero: genero.trim() || 'Sin género' })
 
     // Limpiamos el formulario
     setNombre('')
