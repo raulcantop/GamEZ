@@ -4,8 +4,8 @@ Web hecha con **React + Vite** para el trabajo por parejas de Desarrollo Web en 
 
 ## Pareja
 
-- Raúl Canto Peño
-- _(nombre del compañero/a)_
+- Raúl Canto Peno
+- Antonio Jesús Cejudo Valero
 
 ## Tema
 
